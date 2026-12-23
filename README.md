@@ -50,7 +50,7 @@ The notebooks were organized from recovered historical source definitions. They 
 
 Notebook 06 writes `output/manuscript_comparison.csv` with reported and computed values. Differences are shown directly and are not adjusted to force agreement. This review version should be reconciled with the manuscript before claiming complete numerical reproduction or publishing a final data-availability statement.
 
-The repository is prepared for private advisor review.
+The repository is public and is prepared for advisor review.
 
 ## Executed review results
 
