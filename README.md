@@ -40,15 +40,15 @@ The initial installation requires an internet connection. Training, simulation a
 
 The diffusion implementation uses 200 linear beta steps (0.0001 to 0.02), a 64-dimensional sinusoidal time embedding, two 128-unit SiLU hidden layers, noise-prediction MSE and Adam at learning rate 0.002. Total field is standardized; relative easting, northing and well distance are the three conditioning variables. Training uses 120 epochs, batch size 256 and seed 42. Generated augmentation fields undergo bin-wise envelope replacement and a smooth tanh tail transformation. Survey fields within 10 m are sampled directly from the trained DDPM.
 
-The notebooks organize recovered source definitions into six stages. The implementation uses:
+The workflow is organized into six stages. The implementation uses:
 
 - WGS84 geodesic well distances and UTM zone 18N projected coordinates, calculated with GeographicLib and `utm`.
 - Distance-bin filtering before diffusion training and trajectory simulation. Cleaned observations and the retained model reference are saved separately.
-- Fixed energy-ratio, flatness and frequency thresholds for VMD mode screening. The flatness calculation includes the DC spectral bin.
+- Fixed variance ratio, flatness and frequency thresholds for VMD mode screening. Variance ratio is calculated as `variance(mode) / variance(total_field)`. The flatness calculation includes the DC spectral bin.
 - Peak separation, compactness, candidate strength and stability for internal parameter tuning. The known well is excluded from tuning and selection; offsets are calculated afterward. Candidate selection uses support-qualified minimum weighted RMS radius.
 
-The CPU random state is continued across the training and simulation notebooks. CUDA continuation is supported when the same device is used. Floating-point calculations and stochastic outputs may vary across software versions and devices.
+Random sampling is seeded for reproducibility and continues from the saved model checkpoint in the simulation notebook. Results may vary across software versions and devices.
 
 ## Execution
 
-All six notebooks were executed in numerical order from the supplied raw inputs on Python 3.11 (CPU). No existing derived outputs were required, and all code cells completed successfully. The notebooks and outputs are provided for review.
+All six notebooks were executed in numerical order from the supplied raw inputs on Python 3.11. No existing derived outputs were required, and all code cells completed successfully. The notebooks and outputs are provided for review.
