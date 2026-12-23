@@ -1,0 +1,14 @@
+Quantity,Manuscript,Computed,Difference
+Cleaned field samples,27912.0,27912.0,0.0
+Cleaned field samples within 10 m,4466.0,4456.0,-10.0
+Generated samples,20000.0,20000.0,0.0
+Simulated surveys,50.0,50.0,0.0
+Simulated samples,96222.0,96222.0,0.0
+Field surveys with clusters,10.0,10.0,0.0
+Simulated surveys with clusters,35.0,39.0,4.0
+Field clusters,41.0,41.0,0.0
+Field nearest-centroid median offset (m),1.82,1.8154296087736141,-0.004570391226385917
+Field selected equals nearest,9.0,9.0,0.0
+Field selected median RMS radius (m),4.95,4.955367385756731,0.0053673857567311245
+Simulated selected median RMS radius (m),0.49,0.461036627198294,-0.028963372801705967
+Simulated selected median offset (m),0.27,0.33280529218056887,0.06280529218056885
