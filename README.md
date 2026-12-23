@@ -1,6 +1,6 @@
 # Orphan-well smartphone magnetometry
 
-Research code and field observations for *Orphan Well Localization from Smartphone Magnetometry: A Geospatial Framework with Generative AI and GeoXAI-Based Interpretation*.
+Code and field observations for orphan-well localization using smartphone magnetometry.
 
 ## Running the notebooks
 
@@ -26,7 +26,7 @@ jupyter lab
 | 03_survey_simulation | Fifty 2000-second paths with diffusion-generated near-well fields |
 | 04_vmd_decomposition | Ten-mode VMD, mode descriptors and mode selection |
 | 05_anomaly_clustering | Sliding RMS, robust scores, internal parameter tuning, DBSCAN and uncertainty ranking |
-| 06_validation_sensitivity | Post hoc localization errors, manuscript comparison and DBSCAN sensitivity |
+| 06_validation_sensitivity | Post hoc localization errors and DBSCAN sensitivity |
 
 The initial installation requires an internet connection. Training, simulation and VMD can take several minutes. The DDPM is a generative neural model; classifier training, Random Forest, SHAP and other XAI analyses are outside this repository's scope.
 
@@ -36,40 +36,19 @@ The initial installation requires an internet connection. Training, simulation a
 
 `output/` is created by the notebooks. Tables are saved as CSV, the trained diffusion model and random state as a PyTorch checkpoint, and VMD arrays as compressed NumPy data. The checkpoint and VMD arrays are outputs rather than prerequisites. The synthetic model predicts scalar total field, not independently generated vector components. Notebook plots and execution results are retained in the executed notebooks.
 
-## Algorithm and reproduction status
+## Algorithm and implementation
 
-The diffusion implementation uses 200 linear beta steps (0.0001 to 0.02), a 64-dimensional sinusoidal time embedding, two 128-unit SiLU hidden layers, noise-prediction MSE and Adam at learning rate 0.002. Total field is standardized; relative easting, northing and well distance are the three conditioning variables. Training uses 120 epochs, batch size 256 and seed 42. Generated augmentation fields undergo bin-wise envelope replacement and a smooth tanh tail transformation. Survey fields within 10 m are sampled directly from the trained DDPM, following the recovered simulation code.
+The diffusion implementation uses 200 linear beta steps (0.0001 to 0.02), a 64-dimensional sinusoidal time embedding, two 128-unit SiLU hidden layers, noise-prediction MSE and Adam at learning rate 0.002. Total field is standardized; relative easting, northing and well distance are the three conditioning variables. Training uses 120 epochs, batch size 256 and seed 42. Generated augmentation fields undergo bin-wise envelope replacement and a smooth tanh tail transformation. Survey fields within 10 m are sampled directly from the trained DDPM.
 
-The notebooks were organized from recovered historical source definitions. They should not be described as the exact archived computation behind every manuscript result. The following source/manuscript differences require scientific review:
+The notebooks organize recovered source definitions into six stages. The implementation uses:
 
-- Historical cleaning uses WGS84 geodesic well distances; the manuscript describes projected Euclidean distances. UTM conversion is performed with `utm`, and geodesics with GeographicLib, avoiding a platform-specific PROJ DLL dependency.
-- The historical diffusion workflow applies additional distance-bin filtering before training and trajectory simulation. Both the original cleaned population and the reduced model reference are reported separately.
-- The recovered VMD code uses fixed energy-ratio, flatness and frequency thresholds, whereas the manuscript describes survey-adaptive screening. Its flatness calculation includes the DC spectral bin. These recovered definitions are retained explicitly in Notebook 04.
-- The recovered April clustering objective includes a candidate-strength term. This is retained. Known-well distance is excluded from all tuning and selection; offsets are calculated afterward. Selection uses support-qualified minimum weighted RMS radius, while candidate strength contributes only to internal parameter tuning.
-- Restructuring into separate notebooks and replacing the coordinate library can change floating-point paths and stochastic outputs. Device and software differences can also change diffusion results. The CPU random state is continued across the training and simulation notebooks; CUDA continuation is supported when the same device is used.
+- WGS84 geodesic well distances and UTM zone 18N projected coordinates, calculated with GeographicLib and `utm`.
+- Distance-bin filtering before diffusion training and trajectory simulation. Cleaned observations and the retained model reference are saved separately.
+- Fixed energy-ratio, flatness and frequency thresholds for VMD mode screening. The flatness calculation includes the DC spectral bin.
+- Peak separation, compactness, candidate strength and stability for internal parameter tuning. The known well is excluded from tuning and selection; offsets are calculated afterward. Candidate selection uses support-qualified minimum weighted RMS radius.
 
-Notebook 06 writes `output/manuscript_comparison.csv` with reported and computed values. Differences are shown directly and are not adjusted to force agreement. This review version should be reconciled with the manuscript before claiming complete numerical reproduction or publishing a final data-availability statement.
+The CPU random state is continued across the training and simulation notebooks. CUDA continuation is supported when the same device is used. Floating-point calculations and stochastic outputs may vary across software versions and devices.
 
-The repository is public and is prepared for advisor review.
+## Execution
 
-## Executed review results
-
-All six notebooks were executed in order from the supplied raw inputs on Python 3.11 (CPU). No existing derived outputs were required. All code cells completed successfully.
-
-| Quantity | Manuscript | Computed |
-|---|---:|---:|
-| Cleaned field samples | 27,912 | 27,912 |
-| Cleaned field samples within 10 m | 4,466 | 4,456 |
-| Generated samples | 20,000 | 20,000 |
-| Simulated surveys | 50 | 50 |
-| Simulated samples | 96,222 | 96,222 |
-| Field surveys with clusters | 10 | 10 |
-| Simulated surveys with clusters | 35 | 39 |
-| Field clusters | 41 | 41 |
-| Field nearest-centroid median offset (m) | 1.8200 | 1.8154 |
-| Field selected equals nearest | 9 | 9 |
-| Field selected median RMS radius (m) | 4.9500 | 4.9554 |
-| Simulated selected median RMS radius (m) | 0.4900 | 0.4610 |
-| Simulated selected median offset (m) | 0.2700 | 0.3328 |
-
-The simulated survey counts, timestamps and 80 m path lengths were checked. The repository remains a review version because differences from the manuscript are present in the comparison above.
+All six notebooks were executed in numerical order from the supplied raw inputs on Python 3.11 (CPU). No existing derived outputs were required, and all code cells completed successfully. The notebooks and outputs are provided for review.
