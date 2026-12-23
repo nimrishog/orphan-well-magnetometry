@@ -58,16 +58,16 @@ All six notebooks were executed in order from the supplied raw inputs on Python 
 
 | Quantity | Manuscript | Computed |
 |---|---:|---:|
-| Cleaned field samples | 27,912.0000 | 27,912.0000 |
-| Cleaned field samples within 10 m | 4,466.0000 | 4,456.0000 |
-| Generated samples | 20,000.0000 | 20,000.0000 |
-| Simulated surveys | 50.0000 | 50.0000 |
-| Simulated samples | 96,222.0000 | 96,222.0000 |
-| Field surveys with clusters | 10.0000 | 10.0000 |
-| Simulated surveys with clusters | 35.0000 | 39.0000 |
-| Field clusters | 41.0000 | 41.0000 |
+| Cleaned field samples | 27,912 | 27,912 |
+| Cleaned field samples within 10 m | 4,466 | 4,456 |
+| Generated samples | 20,000 | 20,000 |
+| Simulated surveys | 50 | 50 |
+| Simulated samples | 96,222 | 96,222 |
+| Field surveys with clusters | 10 | 10 |
+| Simulated surveys with clusters | 35 | 39 |
+| Field clusters | 41 | 41 |
 | Field nearest-centroid median offset (m) | 1.8200 | 1.8154 |
-| Field selected equals nearest | 9.0000 | 9.0000 |
+| Field selected equals nearest | 9 | 9 |
 | Field selected median RMS radius (m) | 4.9500 | 4.9554 |
 | Simulated selected median RMS radius (m) | 0.4900 | 0.4610 |
 | Simulated selected median offset (m) | 0.2700 | 0.3328 |
